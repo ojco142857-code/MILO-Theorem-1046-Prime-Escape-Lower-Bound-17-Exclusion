@@ -1,0 +1,20 @@
+VERIFICACION FINAL LEAN 4.36.0 + MATHLIB — TEOREMA #1046 (MILO)
+================================================================
+Carpeta: 28_Teorema_1046_Primo_Escape_Ge_5
+Declaración principal: CuadradosMagicos3x3.Teorema1046.primo_escape_ge_5
+Fuente interna: FORMAL_N3/ViaEscapePrimos1Mod4_8_63.lean (L35-L46)
+EXIT_CODE_PURO: 0
+EXIT_CODE_VERIFICADO: 0
+SORRY: 0 | SORRY_AX: 0 | NATIVE_DECIDE: 0 | LEAN_ACTIVOS: 0
+
+Axiomas (#print axioms):
+'CuadradosMagicos3x3.Teorema1046.primo_escape_ge_5' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.clasificacion_primos_escape_lt_61_1046' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.puente_salto_umbral_escape_1046' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.necesidad_hipotesis_1046' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.testigos_aritmeticos_1046' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.teorema_maestro_1046_primo_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

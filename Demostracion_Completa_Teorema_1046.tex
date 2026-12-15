@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newenvironment{proof}[1][Demostración]{\par\noindent\textbf{#1.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\textbf{Demostración Completa y Autocontenida del Teorema \texttt{\#1046} de MILO}\\[0.45em]
+\large Cota Inferior Óptima $5 \le p$ y Exclusión de $p = 17$ para Primos de Escape (\texttt{primo\_escape\_ge\_5}, Sección 8.63)}
+\author{Guillermo Antonio Rojas Avilés\\
+\small MILO, Honda, Tolima, Colombia\\
+\small \url{https://cuadradosmagicos3x3.com/}}
+\date{14 de diciembre de 2026 (hora local de Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Introducción y alcance del resultado}
+% =====================================================================
+
+Este documento contiene la \textbf{demostración completa, paso a paso y sin omisiones} del \textbf{Teorema~\texttt{\#1046}} del Índice Maestro de MILO (\texttt{primo\_escape\_ge\_5}, Sección~8.63), dentro del programa de investigación sobre el cuadrado mágico de cuadrados perfectos de orden $3 \times 3$ en el dominio estrictamente positivo ($+z^2 > 0$, $z \in \Z_{>0}$, ocho sumas mágicas iguales a $3 E$, primitividad).
+
+En MILO, los Niveles~1 ($E = p^{2a}$) y~2 ($E = p^{2a} q^{2b}$) están cerrados incondicionalmente. En el Nivel~3 ($N_3$, $E = p^{2a} q^{2b} r^{2c}$), el sector $17 \mid m_G$ con $\neg\mathrm{IsSquare}(N_* : \Z/17\Z)$ de la rama $c = 2$ reduce su única vía de escape remanente tras las Secciones~8.61--8.62 a un \emph{primo de escape}: un primo $p \equiv 1 \pmod 4$ que no es residuo cuadrático módulo~$17$.
+
+\subsection{Enunciado completo del Teorema \texttt{\#1046} y motores estructurales}
+
+\begin{teorema}[Teorema \texttt{\#1046} — \texttt{primo\_escape\_ge\_5}]
+Para todo $p \in \N$, si $p$ es primo, $p \equiv 1 \pmod 4$ y $\neg\mathrm{IsSquare}(p : \Z/17\Z)$, entonces:
+\[
+  5 \le p \qquad \text{y} \qquad p \neq 17.
+\]
+\end{teorema}
+
+Además del teorema central, se demuestran y formalizan cuatro motores estructurales:
+\begin{itemize}
+  \item \textbf{Motor~1 (Clasificación exhaustiva $< 61$):} prueba que todo primo de escape $p < 61$ pertenece a $\{5, 29, 37, 41\}$, estableciendo la optimalidad exacta de $5 \le p$.
+  \item \textbf{Motor~2 (Puente de salto de umbrales de la Sección 8.63):} acopla $5 \le p$ con $|g_1| \ge 41\,761$ para demostrar $|g| \ge 208\,805$, $N_* \ge 16\,762\,603$ ($m_0 = 1$) y $N_* \ge 150\,863\,419$ ($m_0 = 9$).
+  \item \textbf{Motor~3 (Necesidad de hipótesis):} contraejemplos explícitos $p = 3$ (sin $p \equiv 1 \pmod 4$) y $p = 17$ (sin $\neg\mathrm{IsSquare}(p \bmod 17)$), más la exclusión explícita de $13$ y $53$.
+  \item \textbf{Motor~4 (Testigos aritméticos exactos):} certificación de los cuatro primeros primos de escape $\{5, 29, 37, 41\}$ y de las desigualdades exactas de salto.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Todas las demostraciones son incondicionales bajo sus hipótesis declaradas y están certificadas en Lean~4.36.0 + Mathlib con \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y solo axiomas estándar. \textbf{Quedan abiertos el cierre global del sector $17 \mid m_G$, el cierre global de $N_3$ y el problema general $9/9$ con $\omega(E) \ge 4$.}
+
+% =====================================================================
+\section{Paso 1: Demostración completa del Teorema \texttt{\#1046}}
+% =====================================================================
+
+Sea $p \in \N$ satisfaciendo: (H1) $p$ es primo; (H2) $p \bmod 4 = 1$; (H3) $\neg\mathrm{IsSquare}(p : \Z/17\Z)$.
+
+\textbf{1.1. Prueba de $5 \le p$:}
+Por (H1), todo número primo cumple $2 \le p$. Evaluando el residuo módulo~$4$ de los enteros en $\{2, 3, 4\}$:
+\[
+  2 \bmod 4 = 2 \neq 1, \qquad 3 \bmod 4 = 3 \neq 1, \qquad 4 \bmod 4 = 0 \neq 1.
+\]
+En consecuencia, ningún entero $p$ con $2 \le p \le 4$ satisface (H2), luego necesariamente $5 \le p$.
+
+\textbf{1.2. Prueba de $p \neq 17$:}
+Supongamos por reducción al absurdo que $p = 17$. En el anillo cociente $\Z/17\Z$ se cumple $(17 : \Z/17\Z) = 0 = 0 \cdot 0$, lo cual exhibe un testigo $r = 0 \in \Z/17\Z$ tal que $(17 : \Z/17\Z) = r \cdot r$, es decir, $\mathrm{IsSquare}(17 : \Z/17\Z)$. Esto contradice directamente (H3). Por tanto $p \neq 17$.
+
+% =====================================================================
+\section{Paso 2: Tabla completa de cuadrados en $\Z/17\Z$ y clasificación $< 61$}
+% =====================================================================
+
+Calculamos explícitamente $a^2 \bmod 17$ para los $17$ elementos de $\Z/17\Z$:
+\begin{align*}
+  0^2 &\equiv 0, & (\pm 1)^2 &\equiv 1, & (\pm 2)^2 &\equiv 4, & (\pm 3)^2 &\equiv 9, \\
+  (\pm 4)^2 &\equiv 16, & (\pm 5)^2 &\equiv 8, & (\pm 6)^2 &\equiv 2, & (\pm 7)^2 &\equiv 15, & (\pm 8)^2 &\equiv 13 \pmod{17}.
+\end{align*}
+Por tanto, los $9$ cuadrados en $\Z/17\Z$ son $\{0, 1, 2, 4, 8, 9, 13, 15, 16\}$ y los $8$ no-cuadrados son:
+\[
+  \mathcal{N}_{17} = \{3, 5, 6, 7, 10, 11, 12, 14\}.
+\]
+
+Consideremos ahora cualquier primo de escape $p < 61$. Por el Paso~1, $5 \le p < 61$ y $p \equiv 1 \pmod 4$, lo que deja exactamente $14$ candidatos en progresión aritmética:
+\[
+  \{5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 53, 57\}.
+\]
+\begin{itemize}
+  \item \textbf{Exclusión por primalidad (7 compuestos):} $9 = 3^2$, $21 = 3 \cdot 7$, $25 = 5^2$, $33 = 3 \cdot 11$, $45 = 9 \cdot 5$, $49 = 7^2$ y $57 = 3 \cdot 19$ no son primos.
+  \item \textbf{Exclusión por carácter cuadrático módulo $17$ (3 primos):}
+  \[
+    13 \equiv 8^2 \pmod{17}, \qquad 17 \equiv 0^2 \pmod{17}, \qquad 53 = 3 \cdot 17 + 2 \equiv 6^2 \pmod{17}.
+  \]
+  \item \textbf{Los 4 supervivientes exactos:}
+  \[
+    5 \equiv 5 \in \mathcal{N}_{17}, \qquad
+    29 \equiv 12 \in \mathcal{N}_{17}, \qquad
+    37 \equiv 3 \in \mathcal{N}_{17}, \qquad
+    41 \equiv 7 \in \mathcal{N}_{17}.
+  \]
+\end{itemize}
+Todos son primos congruentes con $1 \pmod 4$ y no-cuadrados módulo~$17$. En particular, $p = 5$ realiza la igualdad en $5 \le p$, demostrando que la cota del Teorema~\texttt{\#1046} es \textbf{óptima}.
+
+% =====================================================================
+\section{Paso 3: Derivación del puente de salto de umbrales (Sección 8.63)}
+% =====================================================================
+
+En el sector $17 \mid m_G$ de la Sección~8.63, la terna pitagórica reducida $g_1^2 = 289^2 z_1^2 + u_1^2$ (con $z_1, u_1 \neq 0$ y $17 \nmid g_1$) satisface $|g_1| \ge 41\,761$. Cuando un primo de escape $p$ divide al factor común de descenso, se tiene $g = p\,g_1$ con $g_1 \ge 41\,761$.
+
+\textbf{3.1. Cota sobre $g$:}
+Aplicando $5 \le p$ (Paso~1) y $41\,761 \le g_1$:
+\[
+  g = p\,g_1 \ge 5 \cdot 41\,761 = 208\,805.
+\]
+Elevando al cuadrado en $\N$:
+\[
+  g^2 \ge 208\,805^2 = 43\,599\,528\,025.
+\]
+
+\textbf{3.2. Salto en $m_0 = 1$ ($g^2 \le 2601\,N_*$):}
+Dividiendo $43\,599\,528\,025$ por $2601 = 51^2$:
+\[
+  43\,599\,528\,025 = 2601 \cdot 16\,762\,602 + 223.
+\]
+Luego $2601\,N_* \ge 43\,599\,528\,025 > 2601 \cdot 16\,762\,602$, lo que fuerza en enteros $N_* \ge 16\,762\,603$.
+
+\textbf{3.3. Salto en $m_0 = 9$ ($g^2 \le 289\,N_*$):}
+Dividiendo $43\,599\,528\,025$ por $289 = 17^2$:
+\[
+  43\,599\,528\,025 = 289 \cdot 150\,863\,418 + 223.
+\]
+Luego $289\,N_* \ge 43\,599\,528\,025 > 289 \cdot 150\,863\,418$, lo que fuerza $N_* \ge 150\,863\,419$ (un salto algebraico de $13{,}2\times$ sobre los $11{,}39\text{M}$ previos).
+
+% =====================================================================
+\section{Paso 4: Necesidad de hipótesis y correspondencia en Lean 4.36.0}
+% =====================================================================
+
+\begin{enumerate}
+  \item \textbf{Si se suprime $p \equiv 1 \pmod 4$:} $p = 3$ es primo, $3 \in \mathcal{N}_{17}$ ($\neg\mathrm{IsSquare}(3 : \Z/17\Z)$), pero $3 < 5$.
+  \item \textbf{Si se suprime $\neg\mathrm{IsSquare}(p : \Z/17\Z)$:} $p = 17$ es primo con $17 \equiv 1 \pmod 4$, pero viola $p \neq 17$.
+  \item \textbf{Primos $p \equiv 1 \pmod 4$ excluidos:} $p = 13$ ($8^2 = 64 \equiv 13 \pmod{17}$) y $p = 53$ ($6^2 = 36 \equiv 2 \equiv 53 \pmod{17}$) no son primos de escape.
+\end{enumerate}
+
+\textbf{Correspondencia formal en Lean 4.36.0 + Mathlib:}
+\begin{itemize}
+  \item \texttt{\small Teorema1046PrimoEscapeGe5.lean}: extracto puro del Teorema~\texttt{\#1046} (\texttt{primo\_escape\_ge\_5}, Paso~1), con axiomas \texttt{[propext, Quot.sound]}.
+  \item \texttt{\small Teorema1046PrimoEscapeGe5Verificado.lean}: certifica {\small\ttfamily clasificacion\_\allowbreak primos\_\allowbreak escape\_\allowbreak lt\_\allowbreak 61\_\allowbreak 1046} (Paso~2), {\small\ttfamily puente\_\allowbreak salto\_\allowbreak umbral\_\allowbreak escape\_\allowbreak 1046} (Paso~3), {\small\ttfamily necesidad\_\allowbreak hipotesis\_\allowbreak 1046} (Paso~4), {\small\ttfamily testigos\_\allowbreak aritmeticos\_\allowbreak 1046} y el Teorema Maestro {\small\ttfamily teorema\_\allowbreak maestro\_\allowbreak 1046\_\allowbreak primo\_\allowbreak escape}.
+\end{itemize}
+
+Ambos módulos compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \texttt{LEAN\_ACTIVOS: 0}.
+
+\textbf{Cierre explícito de alcance:} el Teorema~\texttt{\#1046} proporciona la base exacta de la escalera de primos de escape en el sector $17 \mid m_G$ de $c = 2$; el cierre global de dicho sector, el cierre global de $N_3$ y el problema $9/9$ general ($\omega(E) \ge 4$) permanecen abiertos.
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999}
+A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019}
+J. Cain, \emph{The $3 \times 3$ Magic Square of Squares Problem}, nota técnica (2019).
+\bibitem{RomeYamagishi2023}
+N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares}, arXiv:2306.03893 (2023).
+\bibitem{AuelSinger2024}
+A. Auel y A. Singer, \emph{Geometry of $3 \times 3$ magic squares of squares} (2024).
+\bibitem{MILOFuente1046}
+G. A. Rojas Avilés, \emph{Fuente interna MILO:} {\small\ttfamily FORMAL\_\allowbreak N3/\allowbreak ViaEscapePrimos1Mod4\_\allowbreak 8\_\allowbreak 63.lean}, L35--L46 (Sección~8.63).
+\end{thebibliography}
+
+\end{document}

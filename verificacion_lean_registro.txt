@@ -1,0 +1,22 @@
+=== MILO — Registro de verificación Lean 4.36.0 + Mathlib ===
+Paquete: 28_Teorema_1046_Primo_Escape_Ge_5
+Teorema: #1046 (primo_escape_ge_5, Sección 8.63)
+Toolchain: leanprover/lean4:v4.36.0 | Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Modo: compilación en serie (LEAN_NUM_THREADS=1, -j 1)
+
+--- Salida 1: Teorema1046PrimoEscapeGe5.lean ---
+'CuadradosMagicos3x3.Teorema1046.primo_escape_ge_5' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_PURO: 0
+
+--- Salida 2: Teorema1046PrimoEscapeGe5Verificado.lean ---
+'CuadradosMagicos3x3.Teorema1046.clasificacion_primos_escape_lt_61_1046' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.puente_salto_umbral_escape_1046' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.necesidad_hipotesis_1046' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.testigos_aritmeticos_1046' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema1046.teorema_maestro_1046_primo_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS: 0
